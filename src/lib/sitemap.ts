@@ -1,6 +1,6 @@
 export const sitemap = [
   {
-    url: "http://localhost:3000",
+    url: "https://dashboard.eurekaitb.com",
     lastModified: new Date(),
     changeFrequency: "yearly" as const,
     priority: 1,
