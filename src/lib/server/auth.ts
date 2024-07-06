@@ -1,64 +1,74 @@
-import type { IAuthLoginPayload, ISession, IUser } from "-/lib/types/auth";
-import { eq, getTableColumns } from "drizzle-orm";
-import NextAuth, { CredentialsSignin, type DefaultSession } from "next-auth";
-import Credentials from "next-auth/providers/credentials";
+import { eq } from 'drizzle-orm';
+import NextAuth, { CredentialsSignin, type DefaultSession } from 'next-auth';
+import Credentials from 'next-auth/providers/credentials';
 
-import { envServer } from "../env/server";
-import comparePassword from "../utils/compare-password";
-import { db } from "./db";
-import { passwords, users } from "./db/schema";
+import { envServer } from '-/lib/env/server';
+import { db } from '-/lib/server/db';
+import { passwords, users } from '-/lib/server/db/schema';
+import type {
+  AuthLoginPayload,
+  Session as SessionUser,
+} from '-/lib/types/auth';
+import type { User as UserSession } from '-/lib/types/user';
+import { comparePassword } from '-/lib/utils/compare-password';
 
-declare module "next-auth" {
+declare module 'next-auth' {
   /**
    * Returned by `auth`, `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
    */
-  interface User extends IUser {}
+  interface User extends UserSession {
+    username: string;
+    fullName: string;
+  }
 
-  interface Session extends ISession {}
+  interface Session extends SessionUser {
+    user: User & DefaultSession['user'];
+  }
 }
 
 class UserNotFoundError extends CredentialsSignin {
-  code = "User not found";
+  code = 'User not found';
 }
 
 class WrongPasswordError extends CredentialsSignin {
-  code = "Wrong password";
+  code = 'Wrong password';
 }
 
 class SomethingWentWrongError extends CredentialsSignin {
-  code = "Something went wrong";
+  code = 'Something went wrong';
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
-    session({ session, token, user }) {
+    session({ session, token }) {
       return {
         ...session,
         user: {
-          ...(token.user as IUser),
+          ...(token.user as UserSession),
           id: token.sub,
         },
       };
     },
     jwt({ token, user }) {
-      if (!!user) token.user = user;
+      if (Boolean(user)) token.user = user;
       return token;
     },
   },
-  secret: envServer.NEXTAUTH_SECRET,
+  trustHost: true,
+  secret: envServer.AUTH_SECRET,
   session: {
-    strategy: "jwt",
+    strategy: 'jwt',
     maxAge: 60 * 60 * 24 * 30, // 30 days
   },
   providers: [
     Credentials({
-      name: "credentials",
+      name: 'credentials',
       credentials: {
-        username: { label: "Username" },
-        password: { label: "Password", type: "password" },
+        username: { label: 'Username' },
+        password: { label: 'Password', type: 'password' },
       },
       authorize: async (credentials) => {
-        const { username, password } = credentials as IAuthLoginPayload;
+        const { username, password } = credentials as AuthLoginPayload;
         const user = await db.query.users.findFirst({
           where: eq(users.username, username),
         });

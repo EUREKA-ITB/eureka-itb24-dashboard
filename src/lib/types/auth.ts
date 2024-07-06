@@ -1,17 +1,13 @@
-import type { DefaultSession } from "next-auth";
-import type { CredentialInput } from "next-auth/providers/credentials";
+import type { DefaultSession } from 'next-auth';
+import type { CredentialInput } from 'next-auth/providers/credentials';
 
-export interface IAuthLoginPayload extends CredentialInput {
+import type { User } from '-/lib/types/user';
+
+export interface AuthLoginPayload extends CredentialInput {
   username: string;
   password: string;
 }
 
-export interface IUser {
-  id: string;
-  username: string;
-  fullName: string;
-}
-
-export interface ISession {
-  user: IUser & DefaultSession["user"];
+export interface Session {
+  user: User & DefaultSession['user'];
 }

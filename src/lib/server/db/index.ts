@@ -1,11 +1,20 @@
-import { envServer } from "-/lib/env/server";
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
 
-import * as schema from "./schema";
+import { envServer } from '-/lib/env/server';
 
-const connectionString = envServer.DATABASE_URL;
+import * as schema from './schema';
 
-// Disable prefetch as it is not supported for "Transaction" pool mode
-const client = postgres(connectionString, { prepare: false });
-export const db = drizzle(client, { schema });
+/**
+ * Cache the database connection in development. This avoids creating a new connection on every HMR
+ * update.
+ */
+const globalForDb = globalThis as unknown as {
+  conn: postgres.Sql | undefined;
+};
+
+const conn =
+  globalForDb.conn ?? postgres(envServer.DATABASE_URL, { prepare: false });
+if (envServer.NODE_ENV !== 'production') globalForDb.conn = conn;
+
+export const db = drizzle(conn, { schema });

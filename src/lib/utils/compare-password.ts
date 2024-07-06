@@ -1,7 +1,7 @@
-import bcrypt from "bcryptjs";
+import { compare } from 'bcryptjs';
 
-export default function comparePassword(unhashed: string, hashed: string) {
-  return bcrypt.compare(unhashed, hashed).then((result) => ({
+export function comparePassword(unhashed: string, hashed: string) {
+  return compare(unhashed, hashed).then((result) => ({
     passwordIsSame: result,
   }));
 }
