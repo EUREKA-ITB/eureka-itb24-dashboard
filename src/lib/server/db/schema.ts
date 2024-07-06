@@ -7,9 +7,8 @@ export const users = pgTable("users", {
 });
 
 export const passwords = pgTable("passwords", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id")
+  id: uuid("id")
     .references(() => users.id, { onDelete: "cascade" })
-    .notNull(),
+    .primaryKey(),
   password: text("password").notNull(),
 });

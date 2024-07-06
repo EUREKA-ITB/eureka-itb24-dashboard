@@ -68,7 +68,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
 
         const userPassword = await db.query.passwords.findFirst({
-          where: eq(passwords.userId, user.id),
+          where: eq(passwords.id, user.id),
         });
 
         if (!userPassword) {
