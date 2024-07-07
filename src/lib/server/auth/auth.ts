@@ -1,30 +1,13 @@
 import { eq } from 'drizzle-orm';
-import NextAuth, { CredentialsSignin, type DefaultSession } from 'next-auth';
+import NextAuth, { CredentialsSignin } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 
-import { envServer } from '-/lib/env/server';
 import { db } from '-/lib/server/db';
 import { passwords, users } from '-/lib/server/db/schema';
-import type {
-  AuthLoginPayload,
-  Session as SessionUser,
-} from '-/lib/types/auth';
-import type { User as UserSession } from '-/lib/types/user';
+import type { AuthLoginPayload } from '-/lib/types/auth';
 import { comparePassword } from '-/lib/utils/compare-password';
 
-declare module 'next-auth' {
-  /**
-   * Returned by `auth`, `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
-   */
-  interface User extends UserSession {
-    username: string;
-    fullName: string;
-  }
-
-  interface Session extends SessionUser {
-    user: User & DefaultSession['user'];
-  }
-}
+import authConfig from './auth.config';
 
 class UserNotFoundError extends CredentialsSignin {
   code = 'User not found';
@@ -39,27 +22,7 @@ class SomethingWentWrongError extends CredentialsSignin {
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  callbacks: {
-    session({ session, token }) {
-      return {
-        ...session,
-        user: {
-          ...(token.user as UserSession),
-          id: token.sub,
-        },
-      };
-    },
-    jwt({ token, user }) {
-      if (Boolean(user)) token.user = user;
-      return token;
-    },
-  },
-  trustHost: true,
-  secret: envServer.AUTH_SECRET,
-  session: {
-    strategy: 'jwt',
-    maxAge: 60 * 60 * 24 * 30, // 30 days
-  },
+  ...authConfig,
   providers: [
     Credentials({
       name: 'credentials',

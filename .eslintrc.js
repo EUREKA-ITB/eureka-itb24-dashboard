@@ -127,8 +127,15 @@ module.exports = {
       rules: { 'import/no-default-export': 'off' },
     },
     {
-      files: ['src/lib/server/auth.ts'],
+      files: [
+        'src/lib/server/auth/auth.ts',
+        'src/lib/server/auth/auth.config.ts',
+      ],
       rules: { 'no-extra-boolean-cast': 'off' },
+    },
+    {
+      files: ['src/middleware.ts'],
+      rules: { '@typescript-eslint/prefer-nullish-coalescing': 'off' },
     },
   ],
 };

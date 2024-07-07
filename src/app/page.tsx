@@ -1,5 +1,5 @@
 import { AuthButton } from '-/components/auth-button';
-import { auth } from '-/lib/server/auth';
+import { auth } from '-/lib/server/auth/auth';
 
 const Home = async () => {
   const session = await auth();

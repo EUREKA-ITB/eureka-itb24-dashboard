@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { auth, signIn, signOut } from '-/lib/server/auth';
+import { auth, signIn, signOut } from '-/lib/server/auth/auth';
 import type { AuthLoginPayload } from '-/lib/types/auth';
 
 import { Button, type ButtonProps } from './shadcn-ui/button';
