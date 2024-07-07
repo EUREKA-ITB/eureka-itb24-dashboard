@@ -6,7 +6,7 @@ import type { AuthLoginPayload } from '-/lib/types/auth';
 import { Button, type ButtonProps } from './shadcn-ui/button';
 
 interface AuthButtonProps extends ButtonProps {
-  credentials: AuthLoginPayload;
+  credentials?: AuthLoginPayload;
   loginRedirect?: {
     shouldRedirect: boolean;
     redirectTo: string;
@@ -27,12 +27,15 @@ export const AuthButton = async ({
   const authAction = async () => {
     'use server';
 
-    if (!session)
+    if (!session) {
+      if (!props.credentials?.email || !props.credentials.password) return;
+
       return signIn('credentials', {
         ...props.credentials,
         redirect: loginRedirect.shouldRedirect,
         redirectTo: loginRedirect.redirectTo,
       });
+    }
 
     return signOut({
       redirect: logOutRedirect.shouldRedirect,

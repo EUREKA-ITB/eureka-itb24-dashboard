@@ -7,10 +7,7 @@ const Home = async () => {
   return (
     <main className="flex min-h-screen flex-col items-center text-center gap-4 justify-center p-24">
       Hello, from {session ? session.user.fullName : 'who?'}
-      <AuthButton
-        credentials={{ email: 'dummy@email.com', password: 'password' }}
-        logOutRedirect={{ shouldRedirect: true, redirectTo: '/' }}
-      />
+      <AuthButton logOutRedirect={{ shouldRedirect: true, redirectTo: '/' }} />
     </main>
   );
 };
