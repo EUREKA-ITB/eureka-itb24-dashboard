@@ -8,9 +8,9 @@ export const login = async (
   previousState: ActionReturn<string>,
   formData: FormData,
 ): Promise<ActionReturn<string>> => {
-  if (!formData.get('username')) {
+  if (!formData.get('email')) {
     return {
-      result: { success: false, data: 'Please fill out your username!' },
+      result: { success: false, data: 'Please fill out your email!' },
     };
   }
 

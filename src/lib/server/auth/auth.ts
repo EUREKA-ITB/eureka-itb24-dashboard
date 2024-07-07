@@ -27,13 +27,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       name: 'credentials',
       credentials: {
-        username: { label: 'Username' },
+        email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
       },
       authorize: async (credentials) => {
-        const { username, password } = credentials as AuthLoginPayload;
+        const { email, password } = credentials as AuthLoginPayload;
         const user = await db.query.users.findFirst({
-          where: eq(users.username, username),
+          where: eq(users.email, email),
         });
 
         if (!user) {

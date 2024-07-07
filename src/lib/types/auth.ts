@@ -4,7 +4,7 @@ import type { CredentialInput } from 'next-auth/providers/credentials';
 import type { User } from '-/lib/types/user';
 
 export interface AuthLoginPayload extends CredentialInput {
-  username: string;
+  email: string;
   password: string;
 }
 

@@ -12,11 +12,12 @@ import { cn } from '-/lib/utils/shadcn-utils';
 export const LoginForm = () => {
   return (
     <div className="w-full flex flex-col gap-4 relative">
-      <FormItem label="Username" name="username">
+      <FormItem label="E-mail" name="email">
         <Input
           required
-          name="username"
-          placeholder="Enter your username here"
+          name="email"
+          placeholder="Enter your email here"
+          type="email"
         />
       </FormItem>
 

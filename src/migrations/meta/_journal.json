@@ -8,6 +8,13 @@
       "when": 1720277842378,
       "tag": "0000_special_namora",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1720376565236,
+      "tag": "0001_familiar_tusk",
+      "breakpoints": true
     }
   ]
 }
