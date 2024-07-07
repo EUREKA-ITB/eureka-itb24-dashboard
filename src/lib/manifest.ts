@@ -4,6 +4,7 @@ import icon512Maskable from '@public/metadata/icon512_maskable.png';
 import icon512Rounded from '@public/metadata/icon512_rounded.png';
 
 export const manifest: MetadataRoute.Manifest = {
+  start_url: '/',
   theme_color: '#121212',
   background_color: '#121212',
   icons: [

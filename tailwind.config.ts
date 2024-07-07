@@ -85,6 +85,10 @@ const config = {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
+      dropShadow: {
+        'blue-glow': '0px 0px 16px rgba(1,170,185,1)',
+        'blue-glow-sm': '0px 0px 8px rgba(1,170,185,1)',
+      },
     },
   },
   plugins: [require('tailwindcss-animate')],

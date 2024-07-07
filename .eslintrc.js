@@ -137,5 +137,9 @@ module.exports = {
       files: ['src/middleware.ts'],
       rules: { '@typescript-eslint/prefer-nullish-coalescing': 'off' },
     },
+    {
+      files: ['src/components/magicui/particles.tsx'],
+      rules: { 'no-param-reassign': 'off', 'no-bitwise': 'off' },
+    },
   ],
 };

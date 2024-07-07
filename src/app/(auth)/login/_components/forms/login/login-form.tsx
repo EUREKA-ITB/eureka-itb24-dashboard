@@ -1,16 +1,23 @@
+import { Loader2Icon } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
+import { ActionSubmitButton } from '-/components/action-submit-button';
 import { FormItem } from '-/components/form-item';
 import { buttonVariants } from '-/components/shadcn-ui/button';
 import { Input } from '-/components/shadcn-ui/input';
 import { Label } from '-/components/shadcn-ui/label';
+import { cn } from '-/lib/utils/shadcn-utils';
 
 export const LoginForm = () => {
   return (
-    <>
+    <div className="w-full flex flex-col gap-4 relative">
       <FormItem label="Username" name="username">
-        <Input name="username" placeholder="Enter your username here" />
+        <Input
+          required
+          name="username"
+          placeholder="Enter your username here"
+        />
       </FormItem>
 
       <FormItem
@@ -22,11 +29,11 @@ export const LoginForm = () => {
             <Label htmlFor="password">Password</Label>
             <Link
               href="/forgot-password"
-              className={buttonVariants({
-                variant: 'link',
-                className:
-                  'text-xs self-end px-0 text-neutral-500 hover:text-foreground',
-              })}
+              tabIndex={-1}
+              className={cn(
+                buttonVariants({ variant: 'link' }),
+                'text-xs self-end px-0 text-neutral-500 hover:text-foreground',
+              )}
             >
               Forgot your password?
             </Link>
@@ -34,11 +41,24 @@ export const LoginForm = () => {
         }
       >
         <Input
+          required
           name="password"
           placeholder="Enter your password here"
           type="password"
         />
       </FormItem>
-    </>
+
+      <ActionSubmitButton
+        className="w-full"
+        loadingChildren={
+          <div className="flex items-center gap-2">
+            <Loader2Icon className="animate-spin" size={12} />
+            Signing in...
+          </div>
+        }
+      >
+        Sign in
+      </ActionSubmitButton>
+    </div>
   );
 };
