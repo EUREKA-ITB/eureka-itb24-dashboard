@@ -11,3 +11,11 @@ export interface AuthLoginPayload extends CredentialInput {
 export interface Session {
   user: User & DefaultSession['user'];
 }
+
+export interface SignInResponse {
+  name: string;
+  type: string;
+  kind: string;
+  message: string;
+  code: string;
+}

@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import NextAuth from 'next-auth';
 
 import { getBaseUrl } from './lib/repositories/get-base-url';
+import { startsWithAuthPaths } from './lib/repositories/starts-with-auth-paths';
 import authConfig from './lib/server/auth/auth.config';
 
 export async function middleware(request: NextRequest) {
@@ -11,19 +12,20 @@ export async function middleware(request: NextRequest) {
   const session = await auth();
 
   // removes base url
-  const pathname = request.nextUrl.pathname.replace(baseUrl, '').split('?')[0];
+  const pathname =
+    request.nextUrl.pathname.replace(baseUrl, '').split('?')[0] ?? '';
 
   if (!session) {
     // prevent too many redirect error
-    if (
-      pathname?.startsWith('/api/auth/signin') ||
-      pathname?.startsWith('/login')
-    )
-      return NextResponse.next();
+    if (startsWithAuthPaths(pathname)) return NextResponse.next();
 
-    const loginRedirect = new URL('/api/auth/signin', request.url);
+    const loginRedirect = new URL('/login', request.url);
 
     return NextResponse.redirect(loginRedirect);
+  }
+
+  if (startsWithAuthPaths(pathname)) {
+    return NextResponse.redirect(new URL('/', request.url));
   }
 }
 
