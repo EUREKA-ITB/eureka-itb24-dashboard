@@ -17,7 +17,7 @@ export async function middleware(request: NextRequest) {
 
   if (!session) {
     // prevent too many redirect error
-    if (startsWithAuthPaths(pathname)) return NextResponse.next();
+    if (startsWithAuthPaths(pathname)) return;
 
     const loginRedirect = new URL('/login', request.url);
 
@@ -30,5 +30,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: '/((?!api|_next/static|_next/image|favicon.ico).*)',
+  matcher:
+    '/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon512_rounded|icon512_maskable).*)',
 };

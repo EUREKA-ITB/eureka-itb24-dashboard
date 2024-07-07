@@ -1,23 +1,19 @@
 import type { MetadataRoute } from 'next';
 
-import icon512Maskable from '@public/metadata/icon512_maskable.png';
-import icon512Rounded from '@public/metadata/icon512_rounded.png';
-
 export const manifest: MetadataRoute.Manifest = {
-  start_url: '/',
   theme_color: '#121212',
   background_color: '#121212',
   icons: [
     {
       purpose: 'maskable' as const,
       sizes: '512x512',
-      src: icon512Maskable.src,
+      src: '/icon512_maskable.png',
       type: 'image/png',
     },
     {
       purpose: 'any' as const,
       sizes: '512x512',
-      src: icon512Rounded.src,
+      src: '/icon512_rounded.png',
       type: 'image/png',
     },
     {
