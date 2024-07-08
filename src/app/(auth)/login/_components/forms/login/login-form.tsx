@@ -16,6 +16,7 @@ export const LoginForm = () => {
         <Input
           required
           autoComplete="email"
+          id="email"
           name="email"
           placeholder="Enter your email here"
           type="email"
@@ -45,6 +46,7 @@ export const LoginForm = () => {
         <Input
           required
           autoComplete="current-password"
+          id="password"
           name="password"
           placeholder="Enter your password here"
           type="password"

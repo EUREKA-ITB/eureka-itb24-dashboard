@@ -12,6 +12,7 @@ export const ForgotPasswordForm = () => {
         <Input
           required
           autoComplete="email"
+          id="email"
           name="email"
           placeholder="We'll send a code to reset your password"
           type="email"
