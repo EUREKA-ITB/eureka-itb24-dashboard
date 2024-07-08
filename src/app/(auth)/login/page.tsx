@@ -4,7 +4,8 @@ import React from 'react';
 import { buttonVariants } from '-/components/shadcn-ui/button';
 import { cn } from '-/lib/utils/shadcn-utils';
 
-import { Copyright } from './_components/copyright';
+import { Copyright } from '../_components/copyright';
+
 import { LoginForm } from './_components/forms/login/login-form';
 import { LoginFormContainer } from './_components/forms/login/login-form-container';
 import { PageHeader } from './_components/page-header';
