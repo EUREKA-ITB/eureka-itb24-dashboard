@@ -7,7 +7,7 @@ import { cn } from '-/lib/utils/shadcn-utils';
 
 export const PageHeader = () => {
   return (
-    <div className="flex absolute top-0 justify-start w-full p-16">
+    <div className="flex justify-start w-full">
       <Link
         href="/login"
         className={cn(

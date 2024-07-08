@@ -16,7 +16,7 @@ const ForgotPasswordUserIdPage = ({
     <ResetPasswordFormContainer className="relative">
       <PageHeader />
 
-      <div className="flex flex-col gap-8 w-full">
+      <div className="flex flex-col gap-6 w-full flex-grow justify-center py-12">
         <SectionTitle />
         <ResetPasswordForm userId={params.userId} />
       </div>

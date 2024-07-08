@@ -16,17 +16,19 @@ const ForgotPasswordPage = () => {
     <ForgotPasswordFormContainer className="relative">
       <PageHeader />
 
-      <div className="flex flex-col gap-8 w-full">
+      <div className="flex flex-col gap-6 w-full flex-grow justify-center py-12">
         <SectionTitle />
-        <ForgotPasswordForm />
-      </div>
 
-      <Link
-        className={cn(buttonVariants({ variant: 'secondary' }), 'w-full')}
-        href="/register"
-      >
-        Create an account
-      </Link>
+        <div className="flex flex-col gap-3">
+          <ForgotPasswordForm />
+          <Link
+            className={cn(buttonVariants({ variant: 'secondary' }), 'w-full')}
+            href="/register"
+          >
+            Create an account
+          </Link>
+        </div>
+      </div>
 
       <Copyright />
     </ForgotPasswordFormContainer>
