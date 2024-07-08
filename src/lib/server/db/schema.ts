@@ -1,10 +1,39 @@
-import { pgTable, text, uuid, varchar } from 'drizzle-orm/pg-core';
+import {
+  index,
+  pgEnum,
+  pgTable,
+  text,
+  uniqueIndex,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core';
 
-export const users = pgTable('users', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  email: text('email').notNull(),
-  fullName: text('full_name').notNull(),
-});
+export const tierEnum = pgEnum('tier', ['pt', 'sma', 'judge', 'committee']);
+export const statusEnum = pgEnum('status', [
+  'empty',
+  'rejected',
+  'review',
+  'accepted',
+]);
+
+export const users = pgTable(
+  'users',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    email: text('email').notNull().unique(),
+    fullName: text('full_name').notNull(),
+    tier: tierEnum('tier').notNull(),
+    institution: text('institution'),
+    identityNumber: text('identity_number'),
+    teamId: uuid('team_id').references(() => scientificWritingTeams.id),
+  },
+  (table) => {
+    return {
+      emailIdx: uniqueIndex('email_idx').on(table.email),
+      tierIdx: index('tier_idx').on(table.tier),
+    };
+  },
+);
 
 export const passwords = pgTable('passwords', {
   id: uuid('id')
@@ -13,3 +42,77 @@ export const passwords = pgTable('passwords', {
   password: text('password').notNull(),
   resetToken: varchar('reset_token', { length: 6 }),
 });
+
+export const olympiadParticipants = pgTable(
+  'olympiad_participants',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .references(() => users.id),
+    identityNumber: text('identity_number').unique().notNull(),
+    advisorName: text('advisor_name'),
+    advisorEmail: text('advisor_email'),
+    paymentProof: text('payment_proof'),
+    paymentSubmissionNote: text('payment_submission_note'),
+    documentSubmissionNote: text('document_submission_note'),
+    paymentStatus: statusEnum('payment_status').notNull().default('empty'),
+    documentStatus: statusEnum('document_status').notNull().default('empty'),
+  },
+  (table) => {
+    return {
+      identityNumberIdx: uniqueIndex('identity_number_idx').on(
+        table.identityNumber,
+      ),
+      documentStatusIdx: index('olympiad_document_status_idx').on(
+        table.documentStatus,
+      ),
+      paymentStatusIdx: index('olympiad_payment_status_idx').on(
+        table.paymentStatus,
+      ),
+    };
+  },
+);
+
+export const scientificWritingTeams = pgTable(
+  'scientific_writing_teams',
+  {
+    id: uuid('id').primaryKey().notNull().defaultRandom(),
+    institution: text('institution'),
+    advisorName: text('advisor_name'),
+    advisorEmail: text('advisor_email'),
+    paymentProof: text('payment_proof'),
+    paymentSubmissionNote: text('payment_submission_note'),
+    documentSubmissionNote: text('document_submission_note'),
+    paymentStatus: statusEnum('payment_status').notNull().default('empty'),
+    documentStatus: statusEnum('document_status').notNull().default('empty'),
+  },
+  (table) => {
+    return {
+      documentStatusIdx: index('scientific_document_status_idx').on(
+        table.documentStatus,
+      ),
+      paymentStatusIdx: index('scientific_payment_status_idx').on(
+        table.paymentStatus,
+      ),
+    };
+  },
+);
+
+export const scientificWritingMembers = pgTable(
+  'scientific_writing_members',
+  {
+    teamId: uuid('team_id')
+      .references(() => scientificWritingTeams.id)
+      .notNull(),
+    fullName: text('full_name').notNull(),
+    phoneNumber: text('phone_number').notNull(),
+    institution: text('institution').notNull(),
+    identityNumber: text('identity_number').primaryKey().notNull(),
+  },
+  (table) => {
+    return {
+      teamIdIdx: index('team_id_idx').on(table.teamId),
+      institutionIdx: index('institution_idx').on(table.institution),
+    };
+  },
+);

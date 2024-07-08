@@ -34,5 +34,5 @@ export const useLoginAction = () => {
     router.push('/');
   }, [state.result, router]);
 
-  return { state, action };
+  return { action };
 };

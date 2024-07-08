@@ -7,9 +7,10 @@ import stock3 from '@public/stock-3.jpg';
 
 export const SideImage = () => {
   return (
-    <div className="hidden lg:grid grid-rows-3 size-full max-h-screen overflow-hidden grayscale pointer-events-none">
+    <div className="lg:grid grid-rows-3 hidden sticky top-0 bottom-0 size-full max-h-screen overflow-hidden grayscale pointer-events-none">
       <div className="relative">
         <Image
+          priority
           alt="EUREKA! ITB 2020"
           className="object-cover size-full"
           loading="eager"
@@ -19,6 +20,7 @@ export const SideImage = () => {
 
       <div className="relative">
         <Image
+          priority
           alt="EUREKA! ITB 2020"
           className="object-cover size-full"
           loading="eager"
@@ -28,6 +30,7 @@ export const SideImage = () => {
 
       <div className="relative">
         <Image
+          priority
           alt="EUREKA! ITB 2020"
           className="object-cover size-full"
           loading="eager"

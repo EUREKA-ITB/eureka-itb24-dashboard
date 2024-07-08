@@ -63,7 +63,7 @@ export const forgotPassAction = async (
   // try sending an email containing the code
   try {
     const { error } = await resend.emails.send({
-      from: 'EUREKA! ITB 2024 <noreply-eurekaitb24@eurekaitb.com>',
+      from: 'EUREKA! ITB 2024 <noreply-eurekaitb24@mail.eurekaitb.com>',
       to: email,
       subject: '[Password Reset] EUREKA! ITB Account Password Reset Code',
       react: ForgotPasswordEmailTemplate({ code }),
