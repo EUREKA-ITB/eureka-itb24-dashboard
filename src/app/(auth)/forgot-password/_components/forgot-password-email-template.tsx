@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 interface ForgotPasswordEmailTemplateProps {
   code: string;
 }
@@ -8,45 +6,76 @@ export const ForgotPasswordEmailTemplate = (
   props: ForgotPasswordEmailTemplateProps,
 ) => {
   return (
-    <div className="size-full p-16 flex flex-col gap-12 bg-background text-foreground">
-      <Script src="https://cdn.tailwindcss.com" />
-      <div className="flex flex-col gap-5 size-full">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-5xl font-bold drop-shadow-blue-glow">
+    <div
+      style={{
+        display: 'flex',
+        padding: '4rem',
+        flexDirection: 'column',
+        gap: '3rem',
+        backgroundColor: '#121212',
+        color: '#ffffff',
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <h1
+            style={{
+              fontSize: '3rem',
+              lineHeight: 1,
+              fontWeight: 700,
+            }}
+          >
             Forgot Password
           </h1>
 
-          <h3 className="text-pretty">
+          <h3 style={{ textWrap: 'pretty' }}>
             It seems like you lost your way, here is your emergency code. Please
             always keep it secret.
           </h3>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
           {props.code.split('').map((letter) => (
             <div
               key={letter}
-              className="p-4 text-3xl font-bold rounded-lg border bg-card text-card-foreground shadow-sm"
+              style={{
+                padding: '1rem',
+                borderRadius: '0.5rem',
+                borderWidth: '1px',
+                fontSize: '1.875rem',
+                lineHeight: '2.25rem',
+                fontWeight: 700,
+                boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+              }}
             >
               {letter}
             </div>
           ))}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
           <span className="font-bold">Need more help?</span>{' '}
           <a
-            className="underline underline-offset-2"
             href="https://instagram.com/eurekaitb"
+            style={{ textDecoration: 'underline', textUnderlineOffset: '2px' }}
           >
             Please contact us.
           </a>
         </div>
       </div>
 
-      <div className="flex flex-row items-center gap-1 text-xs">
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          gap: '0.25rem',
+          alignItems: 'center',
+          fontSize: '0.75rem',
+          lineHeight: '1rem',
+        }}
+      >
         &copy; 2024 EUREKA! ITB 2024{' '}
-        <span className="font-bold">The Physics Multiverse</span>
+        <span style={{ fontWeight: 700 }}>The Physics Multiverse</span>
       </div>
     </div>
   );
