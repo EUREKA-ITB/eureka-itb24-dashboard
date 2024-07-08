@@ -26,6 +26,7 @@ export const useLoginAction = () => {
   useEffect(() => {
     if (!state.result.success) {
       toast.error(state.result.data);
+      return;
     }
 
     // prevent redirect on initial state

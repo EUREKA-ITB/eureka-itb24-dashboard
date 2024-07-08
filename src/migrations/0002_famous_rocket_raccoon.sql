@@ -1,0 +1,1 @@
+ALTER TABLE "passwords" ADD COLUMN "reset_token" text;

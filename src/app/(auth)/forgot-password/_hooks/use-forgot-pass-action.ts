@@ -26,11 +26,13 @@ export const useForgotPassAction = () => {
   useEffect(() => {
     if (!state.result.success) {
       toast.error(state.result.data);
+      return;
     }
 
     // prevent redirect on initial state
     if (!state.result.data) return;
-    router.push('/');
+    // redirect to /forgot-password/[userId]
+    router.push(`/forgot-password/${state.result.data}`);
   }, [state.result, router]);
 
   return { state, action };

@@ -1,4 +1,4 @@
-import { pgTable, text, uuid } from 'drizzle-orm/pg-core';
+import { pgTable, text, uuid, varchar } from 'drizzle-orm/pg-core';
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -11,4 +11,5 @@ export const passwords = pgTable('passwords', {
     .references(() => users.id, { onDelete: 'cascade' })
     .primaryKey(),
   password: text('password').notNull(),
+  resetToken: varchar('reset_token', { length: 6 }),
 });

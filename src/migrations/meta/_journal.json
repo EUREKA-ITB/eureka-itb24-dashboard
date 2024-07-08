@@ -15,6 +15,20 @@
       "when": 1720376565236,
       "tag": "0001_familiar_tusk",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1720416184312,
+      "tag": "0002_famous_rocket_raccoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1720416301396,
+      "tag": "0003_massive_amphibian",
+      "breakpoints": true
     }
   ]
 }
