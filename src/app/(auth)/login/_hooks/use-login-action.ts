@@ -12,13 +12,13 @@ import { login } from '../_repositories/login-action';
 const initialState = {
   result: {
     success: true,
-    data: '',
+    data: null,
   },
 };
 
 export const useLoginAction = () => {
   const router = useRouter();
-  const [state, action] = useFormState<ActionReturn<string>, FormData>(
+  const [state, action] = useFormState<ActionReturn<string | null>, FormData>(
     login,
     initialState,
   );
@@ -26,9 +26,10 @@ export const useLoginAction = () => {
   useEffect(() => {
     if (!state.result.success) {
       toast.error(state.result.data);
-      return;
     }
 
+    // prevent redirect on initial state
+    if (!state.result.data) return;
     router.push('/');
   }, [state.result, router]);
 

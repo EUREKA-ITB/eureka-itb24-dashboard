@@ -5,9 +5,9 @@ import type { ActionResult, ActionReturn } from '-/lib/types/actions';
 import type { SignInResponse } from '-/lib/types/auth';
 
 export const login = async (
-  previousState: ActionReturn<string>,
+  previousState: ActionReturn<string | null>,
   formData: FormData,
-): Promise<ActionReturn<string>> => {
+): Promise<ActionReturn<string | null>> => {
   if (!formData.get('email')) {
     return {
       result: { success: false, data: 'Please fill out your email!' },
