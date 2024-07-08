@@ -1,3 +1,5 @@
+import Script from 'next/script';
+
 interface ForgotPasswordEmailTemplateProps {
   code: string;
 }
@@ -7,6 +9,7 @@ export const ForgotPasswordEmailTemplate = (
 ) => {
   return (
     <div className="size-full p-16 flex flex-col gap-12 bg-background text-foreground">
+      <Script src="https://cdn.tailwindcss.com" />
       <div className="flex flex-col gap-5 size-full">
         <div className="flex flex-col gap-4">
           <h1 className="text-5xl font-bold drop-shadow-blue-glow">
