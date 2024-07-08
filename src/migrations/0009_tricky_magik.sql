@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "team_id_user_idx" ON "users" USING btree ("team_id");

@@ -17,10 +17,6 @@ class WrongPasswordError extends CredentialsSignin {
   code = 'Wrong password';
 }
 
-class SomethingWentWrongError extends CredentialsSignin {
-  code = 'Something went wrong';
-}
-
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
   providers: [
@@ -32,32 +28,28 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
       authorize: async (credentials) => {
         const { email, password } = credentials as AuthLoginPayload;
-        const user = await db.query.users.findFirst({
-          where: eq(users.email, email),
-        });
+        const userQuery = await db
+          .select()
+          .from(users)
+          .where(eq(users.email, email))
+          .innerJoin(passwords, eq(users.id, passwords.id));
 
-        if (!user) {
+        if (!userQuery.length || !userQuery[0]) {
           throw new UserNotFoundError();
         }
 
-        const userPassword = await db.query.passwords.findFirst({
-          where: eq(passwords.id, user.id),
-        });
-
-        if (!userPassword) {
-          throw new SomethingWentWrongError();
-        }
+        const user = userQuery[0];
 
         const { passwordIsSame } = await comparePassword(
           password,
-          userPassword.password,
+          user.passwords.password,
         );
 
         if (!passwordIsSame) {
           throw new WrongPasswordError();
         }
 
-        return user;
+        return user.users;
       },
     }),
   ],

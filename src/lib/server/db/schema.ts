@@ -20,7 +20,7 @@ export const users = pgTable(
   'users',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    email: text('email').notNull().unique(),
+    email: text('email').notNull(),
     fullName: text('full_name').notNull(),
     tier: tierEnum('tier').notNull(),
     institution: text('institution'),
@@ -31,6 +31,7 @@ export const users = pgTable(
     return {
       emailIdx: uniqueIndex('email_idx').on(table.email),
       tierIdx: index('tier_idx').on(table.tier),
+      teamIdIdx: index('team_id_user_idx').on(table.teamId),
     };
   },
 );
@@ -49,7 +50,7 @@ export const olympiadParticipants = pgTable(
     id: uuid('id')
       .primaryKey()
       .references(() => users.id),
-    identityNumber: text('identity_number').unique().notNull(),
+    identityNumber: text('identity_number').notNull(),
     advisorName: text('advisor_name'),
     advisorEmail: text('advisor_email'),
     paymentProof: text('payment_proof'),
