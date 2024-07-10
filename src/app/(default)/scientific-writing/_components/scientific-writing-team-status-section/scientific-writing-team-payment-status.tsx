@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import React from 'react';
 
-import { DropFile } from '-/components/drop-file';
 import { buttonVariants } from '-/components/shadcn-ui/button';
 import { Card, CardContent } from '-/components/shadcn-ui/card';
 import { Separator } from '-/components/shadcn-ui/separator';
 import { db } from '-/lib/server/db';
 import type { User } from '-/lib/types/user';
 
+import { ScientificWritingTeamPaymentContainer } from './scientific-writing-team-payment-container';
 import { ScientificWritingTeamStatusCardEmpty } from './scientific-writing-team-status-card-empty';
 
 export const ScientificWritingTeamPaymentStatus = async ({
@@ -30,16 +30,18 @@ export const ScientificWritingTeamPaymentStatus = async ({
 
   return (
     <Card className="flex flex-col gap-4 py-4">
-      <CardContent className="py-0 my-0 px-6 mx-0 flex flex-col gap-4">
-        <DropFile
-          insideInputComponent="Upload payment proof here"
-          rootClassName="w-full items-center text-center"
+      <CardContent className="py-0 my-0 px-6 mx-0 flex flex-col gap-5">
+        <ScientificWritingTeamPaymentContainer
+          existingProof={payment.paymentProof}
         />
-        <div className="flex items-center justify-between gap-4 w-full flex-wrap">
-          <span className="font-bold">Bank BCA</span> 7772963087 (Tessa Santika)
-        </div>
-        <div className="flex items-center justify-between gap-4 w-full flex-wrap">
-          <span className="font-bold">Biaya</span> Rp99.000,00
+        <div className="flex flex-col gap-2 w-full">
+          <div className="flex flex-col items-start gap-1 w-full flex-wrap">
+            <span className="font-bold">Bank BCA</span> 7772963087 (Tessa
+            Santika)
+          </div>
+          <div className="flex flex-col items-start gap-1 w-full flex-wrap">
+            <span className="font-bold">Biaya</span> Rp99.000,00
+          </div>
         </div>
       </CardContent>
 
