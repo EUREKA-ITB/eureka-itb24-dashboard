@@ -16,7 +16,7 @@ const RootLayout = ({
     <div className="flex size-full max-h-screen overflow-hidden">
       <NavigationBar />
       <Suspense fallback={<Loading/>}>
-      <main className="flex min-h-screen flex-col w-full">
+      <main className="flex h-max flex-col flex-grow min-h-screen w-full">
         {children} <BottomNavigationBar />
       </main>
       </Suspense>
