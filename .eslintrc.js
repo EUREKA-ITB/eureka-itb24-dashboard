@@ -141,5 +141,9 @@ module.exports = {
       files: ['src/components/magicui/particles.tsx'],
       rules: { 'no-param-reassign': 'off', 'no-bitwise': 'off' },
     },
+    {
+      files: ['src/app/(default)/loading.tsx'],
+      rules: { 'import/no-default-export': 'off' },
+    },
   ],
 };

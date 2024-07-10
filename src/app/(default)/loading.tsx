@@ -2,7 +2,7 @@ import { Skeleton } from '-/components/shadcn-ui/skeleton';
 
 import { LoadingPageHeader } from './_components/loading-page-header';
 
-export const Loading = () => {
+const Loading = () => {
   return (
     <>
       <LoadingPageHeader />
@@ -19,3 +19,5 @@ export const Loading = () => {
     </>
   );
 };
+
+export default Loading;
