@@ -3,6 +3,7 @@ import React from 'react';
 import { BottomNavigationBar } from '-/components/bottom-navigation-bar/bottom-navigation-bar';
 import { NavigationBar } from '-/components/navigation-bar/navigation-bar';
 
+
 export const dynamic = 'force-dynamic';
 
 const RootLayout = ({
