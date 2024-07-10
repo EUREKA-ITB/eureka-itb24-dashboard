@@ -1,19 +1,14 @@
 import { type DefaultSession, type NextAuthConfig } from 'next-auth';
 
 import { envServer } from '-/lib/env/server';
-import type { Session as SessionUser } from '-/lib/types/auth';
-import type { User as UserSession } from '-/lib/types/user';
+import type { TSelectUser, User as UserSession } from '-/lib/types/user';
 
 declare module 'next-auth' {
   /**
    * Returned by `auth`, `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
    */
-  interface User extends UserSession {
-    fullName: string;
-  }
-
-  interface Session extends SessionUser {
-    user: User & DefaultSession['user'];
+  interface Session {
+    user: TSelectUser & DefaultSession['user'];
   }
 }
 
@@ -24,7 +19,6 @@ export default {
         ...session,
         user: {
           ...(token.user as UserSession),
-          id: token.sub,
         },
       };
     },

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { auth } from '-/lib/server/auth/auth';
+import { db } from '-/lib/server/db';
 
 import { ScientificWritingTeamPaymentStatus } from './scientific-writing-team-payment-status';
 import { ScientificWritingTeamStatusCard } from './scientific-writing-team-status-card';
@@ -13,7 +14,12 @@ export const ScientificWritingTeamStatus = async ({
   const session = await auth();
   if (!session) return;
 
-  const userTeamId = session.user.teamId;
+  const userData = await db.query.users.findFirst({
+    where: (user, { eq }) => eq(user.id, session.user.id),
+  });
+
+  if (!userData) return;
+  const userTeamId = userData.teamId;
 
   return (
     <div className="flex flex-col gap-4">

@@ -23,9 +23,11 @@ export const users = pgTable(
     email: text('email').notNull(),
     fullName: text('full_name').notNull(),
     tier: tierEnum('tier').notNull(),
-    institution: text('institution'),
-    identityNumber: text('identity_number'),
-    teamId: uuid('team_id').references(() => scientificWritingTeams.id),
+    institution: text('institution').notNull(),
+    identityNumber: text('identity_number').notNull(),
+    teamId: uuid('team_id').references(() => scientificWritingTeams.id, {
+      onDelete: 'set null',
+    }),
   },
   (table) => {
     return {
@@ -49,8 +51,15 @@ export const olympiadParticipants = pgTable(
   {
     id: uuid('id')
       .primaryKey()
-      .references(() => users.id),
-    identityNumber: text('identity_number').notNull(),
+      .references(() => users.id, { onDelete: 'cascade' }),
+    fullName: text('full_name'),
+    identityNumber: text('identity_number').unique().notNull(),
+    phoneNumber: text('phone_number'),
+    institution: text('institution'),
+    selfPhoto: text('self_photo'),
+    identityCard: text('identity_card'),
+    registerLetter: text('register_letter'),
+    twibbonLink: text('twibbon_link'),
     advisorName: text('advisor_name'),
     advisorEmail: text('advisor_email'),
     paymentProof: text('payment_proof'),
@@ -78,7 +87,7 @@ export const scientificWritingTeams = pgTable(
   'scientific_writing_teams',
   {
     id: uuid('id').primaryKey().notNull().defaultRandom(),
-    teamName: text('team_name').notNull(),
+    teamName: text('team_name'),
     institution: text('institution'),
     advisorName: text('advisor_name'),
     advisorEmail: text('advisor_email'),
@@ -104,12 +113,16 @@ export const scientificWritingMembers = pgTable(
   'scientific_writing_members',
   {
     teamId: uuid('team_id')
-      .references(() => scientificWritingTeams.id)
+      .references(() => scientificWritingTeams.id, { onDelete: 'cascade' })
       .notNull(),
-    fullName: text('full_name').notNull(),
-    phoneNumber: text('phone_number').notNull(),
-    institution: text('institution').notNull(),
-    identityNumber: text('identity_number').primaryKey().notNull(),
+    fullName: text('full_name'),
+    phoneNumber: text('phone_number'),
+    institution: text('institution'),
+    identityNumber: text('identity_number').primaryKey(),
+    selfPhoto: text('self_photo'),
+    identityCard: text('identity_card'),
+    registerLetter: text('register_letter'),
+    twibbonLink: text('twibbon_link'),
   },
   (table) => {
     return {

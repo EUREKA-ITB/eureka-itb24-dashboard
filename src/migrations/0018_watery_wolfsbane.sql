@@ -1,0 +1,1 @@
+ALTER TABLE "olympiad_participants" ADD COLUMN "full_name" text;

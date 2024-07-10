@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 
 import { DropFile } from '-/components/drop-file';
 import { Button, buttonVariants } from '-/components/shadcn-ui/button';
-import { useUploadPayment } from '-/lib/hooks/use-upload-image';
+import { useUploadPayment } from '-/lib/hooks/use-upload-payment';
 
 export const ScientificWritingTeamPaymentContainer = ({
   existingProof,

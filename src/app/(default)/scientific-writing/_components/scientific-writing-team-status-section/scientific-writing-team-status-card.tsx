@@ -46,7 +46,9 @@ export const ScientificWritingTeamStatusCard = async ({
       <CardContent className="py-0 my-0 px-6 mx-0">
         <div className="flex flex-col gap-3 w-full line-clamp-1 overflow-hidden">
           <span className="font-bold text-xl line-clamp-1">
-            {team.teamName}
+            {team.teamName && team.teamName.length > 0
+              ? team.teamName
+              : 'No team name yet!'}
           </span>
 
           <Separator />
@@ -109,7 +111,7 @@ export const ScientificWritingTeamStatusCard = async ({
         <Link
           aria-label="Create a scientific writing team"
           className={buttonVariants({ variant: 'default', class: 'w-full' })}
-          href="/scientific-writing/edit-team"
+          href="/scientific-writing/create-team"
         >
           Edit team
         </Link>
