@@ -1,15 +1,29 @@
 import React from 'react';
 
-import { OlympiadTeamStatusCardEmpty } from './olympiad-team-status-card-empty';
+import { auth } from '-/lib/server/auth/auth';
 
-export const OlympiadTeamStatus = () => {
+import { OlympiadTeamPaymentStatus } from './olympiad-team-payment-status';
+import { OlympiadTeamStatusCard } from './olympiad-team-status-card';
+
+export const OlympiadTeamStatus = async ({
+  isPaymentShown,
+}: {
+  isPaymentShown: boolean;
+}) => {
+  const session = await auth();
+  if (!session) return;
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-2xl font-bold drop-shadow-blue-glow">
         Participant Status
       </p>
 
-      <OlympiadTeamStatusCardEmpty />
+      {isPaymentShown ? (
+        <OlympiadTeamPaymentStatus teamId={session.user.id} />
+      ) : (
+        <OlympiadTeamStatusCard teamId={session.user.id} />
+      )}
     </div>
   );
 };

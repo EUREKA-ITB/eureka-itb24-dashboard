@@ -7,7 +7,14 @@ import { OlympiadMainSection } from './_components/olympiad-main-section';
 import { OlympiadPageHeader } from './_components/olympiad-page-header';
 import { OlympiadStatusSection } from './_components/olympiad-status-section';
 
-const PhysicsOlympiadPage = () => {
+const PhysicsOlympiadPage = ({
+  searchParams,
+}: {
+  searchParams: Record<string, string | string[] | undefined>;
+}) => {
+  const showPayment = searchParams.payment as string | undefined;
+  const isPaymentShown = showPayment === 'show';
+
   return (
     <>
       <OlympiadPageHeader />
@@ -19,7 +26,7 @@ const PhysicsOlympiadPage = () => {
         <div className="grid grid-flow-row gap-8 lg:grid-cols-[60%_35%] w-full">
           <OlympiadMainSection />
 
-          <OlympiadStatusSection />
+          <OlympiadStatusSection isPaymentShown={isPaymentShown} />
         </div>
       </div>
     </>

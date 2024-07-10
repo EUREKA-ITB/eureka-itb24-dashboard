@@ -1,0 +1,1 @@
+ALTER TABLE "scientific_writing_teams" ALTER COLUMN "team_name" DROP NOT NULL;
