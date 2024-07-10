@@ -11,7 +11,7 @@ const RootLayout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <div className="flex size-full max-h-screen overflow-hidden">
+    <div className="flex size-full max-h-screen overflow-y-auto">
       <NavigationBar />
       <main className="flex min-h-screen flex-col w-full">
         {children} <BottomNavigationBar />
