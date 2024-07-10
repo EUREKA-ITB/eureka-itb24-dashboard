@@ -55,7 +55,6 @@ export const StatementLetterUploadContainer = ({
           </p>
         )
       }
-      onDropRejected={() => toast.error('Failed to drop file')}
       onDropAccepted={(file: File[]) => {
         if (!file[0]) {
           return toast.error('No file provided!');

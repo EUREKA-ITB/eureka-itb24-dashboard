@@ -2,7 +2,9 @@
 
 import React from 'react';
 import Dropzone, { type DropzoneProps, type DropzoneRef } from 'react-dropzone';
+import { toast } from 'sonner';
 
+import { getErrorMessage } from '-/lib/repositories/error-handler';
 import { cn } from '-/lib/utils/shadcn-utils';
 
 type DropFileProps = DropzoneProps &
@@ -18,7 +20,13 @@ export const DropFile = ({
   ...props
 }: DropFileProps) => {
   return (
-    <Dropzone {...props}>
+    <Dropzone
+      maxSize={5000000}
+      onDropRejected={(file) =>
+        toast.error(getErrorMessage(file[0]?.errors[0]?.message))
+      }
+      {...props}
+    >
       {({ getRootProps, getInputProps }) => (
         <div
           {...getRootProps()}
