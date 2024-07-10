@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 
 import { GridPattern } from '../magicui/grid-pattern';
 import { ProfileButton } from '../profile-button';
+import { ProfileButtonSuspense } from '../profile-button-suspense';
 
 import { NavigationBarItems } from './navigation-bar-items';
 import { NavigationBarLogo } from './navigation-bar-logo';
@@ -15,8 +16,9 @@ export const NavigationBar = () => {
           <NavigationBarLogo />
           <NavigationBarItems />
         </div>
-
-        <ProfileButton />
+        <Suspense fallback={<ProfileButtonSuspense />}>
+          <ProfileButton />
+        </Suspense>
       </div>
     </nav>
   );

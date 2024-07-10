@@ -4,6 +4,7 @@ import { EmailCheckAlert } from './_components/email-check-alert';
 import { PageHeader } from './_components/page-header';
 import { ParticipantStatus } from './_components/participant-status';
 
+
 const Home = () => {
   return (
     <>
