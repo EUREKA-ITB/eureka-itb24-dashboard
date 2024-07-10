@@ -78,6 +78,7 @@ export const scientificWritingTeams = pgTable(
   'scientific_writing_teams',
   {
     id: uuid('id').primaryKey().notNull().defaultRandom(),
+    teamName: text('team_name').notNull(),
     institution: text('institution'),
     advisorName: text('advisor_name'),
     advisorEmail: text('advisor_email'),

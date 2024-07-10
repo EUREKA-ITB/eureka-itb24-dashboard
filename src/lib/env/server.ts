@@ -8,14 +8,12 @@ export const envServer = createEnv({
     NODE_ENV: z
       .enum(['development', 'test', 'production'])
       .default('development'),
-    CLOUDINARY_PRESET: z.string().min(1),
     RESEND_API_KEY: z.string().min(1),
   },
   runtimeEnv: {
     AUTH_SECRET: process.env.AUTH_SECRET,
     DATABASE_URL: process.env.DATABASE_URL,
     NODE_ENV: process.env.NODE_ENV,
-    CLOUDINARY_PRESET: process.env.CLOUDINARY_PRESET,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
   },
   /**

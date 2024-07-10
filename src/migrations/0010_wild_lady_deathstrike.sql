@@ -1,0 +1,1 @@
+ALTER TABLE "scientific_writing_teams" ADD COLUMN "team_name" text DEFAULT 'Team Name' NOT NULL;
