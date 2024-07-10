@@ -13,7 +13,7 @@ const RootLayout = ({
   return (
     <div className="flex size-full max-h-screen overflow-y-auto">
       <NavigationBar />
-      <main className="flex min-h-screen flex-col w-full">
+      <main className="flex h-max flex-col flex-grow min-h-screen w-full">
         {children} <BottomNavigationBar />
       </main>
     </div>
