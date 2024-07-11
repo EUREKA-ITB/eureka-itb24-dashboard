@@ -50,7 +50,7 @@ export const updatePayment = async (
         paymentProof: imageUploadData.url,
         paymentStatus: 'review',
       })
-      .where(eq(olympiadParticipants.id, userData.identityNumber))
+      .where(eq(olympiadParticipants.identityNumber, userData.identityNumber))
       .catch((error: unknown) => {
         const errorMessage = getErrorMessage(error);
         throw new Error(errorMessage);
