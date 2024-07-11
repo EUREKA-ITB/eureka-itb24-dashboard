@@ -13,14 +13,14 @@ import type { User } from '-/lib/types/user';
 import { OlympiadTeamStatusCardEmpty } from './olympiad-team-status-card-empty';
 
 export const OlympiadTeamStatusCard = async ({
-  teamId,
+  identityNumber,
 }: {
-  teamId: User['id'];
+  identityNumber: User['identityNumber'];
 }) => {
-  if (!teamId) return <OlympiadTeamStatusCardEmpty />;
+  if (!identityNumber) return <OlympiadTeamStatusCardEmpty />;
 
   const team = await db.query.olympiadParticipants.findFirst({
-    where: (teams, { eq }) => eq(teams.id, teamId),
+    where: (teams, { eq }) => eq(teams.identityNumber, identityNumber),
     columns: {
       advisorName: true,
       paymentStatus: true,

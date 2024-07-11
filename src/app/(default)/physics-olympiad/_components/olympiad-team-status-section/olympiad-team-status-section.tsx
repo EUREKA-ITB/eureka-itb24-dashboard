@@ -20,9 +20,11 @@ export const OlympiadTeamStatus = async ({
       </p>
 
       {isPaymentShown ? (
-        <OlympiadTeamPaymentStatus teamId={session.user.id} />
+        <OlympiadTeamPaymentStatus
+          identityNumber={session.user.identityNumber}
+        />
       ) : (
-        <OlympiadTeamStatusCard teamId={session.user.id} />
+        <OlympiadTeamStatusCard identityNumber={session.user.identityNumber} />
       )}
     </div>
   );
