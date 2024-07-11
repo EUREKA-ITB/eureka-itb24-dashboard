@@ -25,9 +25,10 @@ export const updatePayment = async (
     where: (users, { eq }) => eq(users.id, session.user.id),
   });
 
-  if (!userData?.teamId) return;
+  if (!userData) return;
 
   if (type === 'scientific') {
+    if (!userData.teamId) return;
     await db
       .update(scientificWritingTeams)
       .set({
