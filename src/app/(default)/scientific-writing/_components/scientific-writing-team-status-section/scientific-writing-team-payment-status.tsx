@@ -59,7 +59,7 @@ export const ScientificWritingTeamPaymentStatus = async ({
         <Link
           aria-label="Create a scientific writing team"
           className={buttonVariants({ variant: 'default', class: 'w-full' })}
-          href="/scientific-writing/edit-team"
+          href="/scientific-writing/create-team"
         >
           Edit team
         </Link>

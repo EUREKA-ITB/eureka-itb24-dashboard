@@ -23,7 +23,7 @@ export const useUploadPayment = (type: 'olympiad' | 'scientific') => {
     onSuccess: () => {
       toast.success('Successfully updated your payment!');
       router.push(
-        type === 'scientific' ? '/scientific-olympiad' : '/physics-olympiad',
+        type === 'scientific' ? '/scientific-writing' : '/physics-olympiad',
       );
     },
   });
