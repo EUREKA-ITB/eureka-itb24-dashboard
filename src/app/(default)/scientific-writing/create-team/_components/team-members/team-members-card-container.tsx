@@ -20,13 +20,16 @@ export const TeamMembersCardContainer = async () => {
     },
   });
 
+  if (!dataUser?.teamId) return;
+
   const data = await db.query.scientificWritingMembers.findMany({
     orderBy: asc(scientificWritingMembers.identityNumber),
-    where: (members, { not, eq }) =>
-      not(eq(members.identityNumber, session.user.identityNumber)),
+    where: (members, { not, eq, and }) =>
+      and(
+        not(eq(members.identityNumber, session.user.identityNumber)),
+        eq(members.teamId, dataUser.teamId),
+      ),
   });
-
-  if (!dataUser?.teamId) return;
 
   return (
     <div className="flex flex-col gap-4">
