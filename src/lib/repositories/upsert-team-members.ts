@@ -6,27 +6,27 @@ import { redirect } from 'next/navigation';
 
 import { auth } from '../server/auth/auth';
 import { db } from '../server/db';
-import { olympiadParticipants } from '../server/db/schema';
+import { scientificWritingMembers } from '../server/db/schema';
 
-import { formatParticipants } from './format-participants';
+import { formatMembersData } from './format-members-data';
 
 export const upsertTeamMembers = async (formData: FormData) => {
   const session = await auth();
   if (!session) return;
 
-  const payload = formatParticipants(formData);
+  const payload = formatMembersData(formData);
   await db.transaction(async () => {
     if (!payload.identityNumber) return;
-    const existing = await db.query.olympiadParticipants.findFirst({
+    const existing = await db.query.scientificWritingMembers.findFirst({
       where: (member, { eq }) =>
         eq(member.identityNumber, payload.identityNumber),
     });
 
     if (existing === undefined) {
-      await db.insert(olympiadParticipants).values(payload);
+      await db.insert(scientificWritingMembers).values(payload);
     } else {
       await db
-        .update(olympiadParticipants)
+        .update(scientificWritingMembers)
         .set({
           fullName: payload.fullName,
           identityCard: payload.identityCard,
@@ -36,10 +36,12 @@ export const upsertTeamMembers = async (formData: FormData) => {
           selfPhoto: payload.selfPhoto,
           twibbonLink: payload.twibbonLink,
         })
-        .where(eq(olympiadParticipants.identityNumber, payload.identityNumber));
+        .where(
+          eq(scientificWritingMembers.identityNumber, payload.identityNumber),
+        );
     }
   });
 
-  revalidatePath('/physics-olympiad/create-team');
-  return redirect('/physics-olympiad/create-team');
+  revalidatePath('/scientific-writing/create-team');
+  return redirect('/scientific-writing/create-team');
 };
