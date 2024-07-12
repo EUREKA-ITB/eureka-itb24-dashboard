@@ -14,7 +14,8 @@ export const AdditionalDocuments = async () => {
   if (!session) return;
 
   const data = await db.query.olympiadParticipants.findFirst({
-    where: (user, { eq }) => eq(user.id, session.user.id),
+    where: (user, { eq }) =>
+      eq(user.identityNumber, session.user.identityNumber),
   });
 
   return (

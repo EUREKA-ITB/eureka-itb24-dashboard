@@ -13,8 +13,15 @@ export const AdditionalDocuments = async () => {
   const session = await auth();
   if (!session) return;
 
+  const userData = await db.query.users.findFirst({
+    columns: { teamId: true },
+    where: (users, { eq }) => eq(users.id, session.user.id),
+  });
+
+  if (!userData?.teamId) return;
+
   const data = await db.query.scientificWritingTeams.findFirst({
-    where: (user, { eq }) => eq(user.id, session.user.id),
+    where: (teams, { eq }) => eq(teams.id, userData.teamId ?? ''),
   });
 
   return (
