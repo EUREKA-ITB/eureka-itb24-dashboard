@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ScientificWritingTugasCardEmpty } from './scientific-writing-tugas-card-empty';
+import { ScientificWritingTugasCard } from './scientific-writing-tugas-card';
 
 export const ScientificWritingTugasSection = () => {
   return (
@@ -8,7 +8,7 @@ export const ScientificWritingTugasSection = () => {
       <div className="flex flex-col gap-4">
         <p className="text-2xl font-bold drop-shadow-blue-glow">Assignments</p>
 
-        <ScientificWritingTugasCardEmpty />
+        <ScientificWritingTugasCard />
       </div>
     </div>
   );

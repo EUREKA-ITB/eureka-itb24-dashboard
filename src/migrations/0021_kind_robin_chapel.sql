@@ -1,0 +1,1 @@
+ALTER TABLE "scientific_writing_submission" ADD CONSTRAINT "scientific_writing_submission_team_id_unique" UNIQUE("team_id");

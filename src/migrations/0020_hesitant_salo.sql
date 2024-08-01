@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "team_id_abstract_idx" ON "scientific_writing_submission" USING btree ("team_id");
