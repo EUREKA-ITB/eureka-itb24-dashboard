@@ -3,6 +3,7 @@ import {
   pgEnum,
   pgTable,
   text,
+  timestamp,
   uniqueIndex,
   uuid,
   varchar,
@@ -128,6 +129,28 @@ export const scientificWritingMembers = pgTable(
     return {
       teamIdIdx: index('team_id_idx').on(table.teamId),
       institutionIdx: index('institution_idx').on(table.institution),
+    };
+  },
+);
+
+export const scientificWritingSubmission = pgTable(
+  'scientific_writing_submission',
+  {
+    id: uuid('id').primaryKey().notNull().defaultRandom(),
+    teamId: uuid('team_id')
+      .references(() => scientificWritingTeams.id, {
+        onDelete: 'cascade',
+      })
+      .notNull()
+      .unique(),
+    abstractSubmission: text('abstract_submission'),
+    abstractTimestamp: timestamp('abstract_timestamp', {
+      withTimezone: true,
+    }).defaultNow(),
+  },
+  (table) => {
+    return {
+      teamIdIdx: index('team_id_abstract_idx').on(table.teamId),
     };
   },
 );
