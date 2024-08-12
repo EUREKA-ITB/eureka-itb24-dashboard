@@ -6,5 +6,5 @@ const authPaths = [
 ];
 
 export const startsWithAuthPaths = (pathname: string) => {
-  return authPaths.some((path) => pathname.endsWith(path));
+  return authPaths.some((path) => pathname.startsWith(path));
 };
