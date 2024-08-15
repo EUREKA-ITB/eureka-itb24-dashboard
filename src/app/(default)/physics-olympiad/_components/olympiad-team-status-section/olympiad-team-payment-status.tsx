@@ -38,7 +38,7 @@ export const OlympiadTeamPaymentStatus = async ({
             Santika)
           </div>
           <div className="flex flex-col items-start gap-1 w-full flex-wrap">
-            <span className="font-bold">Biaya</span> Rp125.000,00
+            <span className="font-bold">Biaya</span> Rp149.000,00
           </div>
         </div>
       </CardContent>

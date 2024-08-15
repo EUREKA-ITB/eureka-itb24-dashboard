@@ -15,6 +15,7 @@ export const ScientificWritingTeamStatusCardEmpty = () => {
           You haven&apos;t created a team
           <form action={createTeamAction}>
             <ActionSubmitButton
+              disabled
               aria-label="Create a scientific writing team"
               className={buttonVariants({
                 variant: 'default',
@@ -35,6 +36,7 @@ export const ScientificWritingTeamStatusCardEmpty = () => {
       <div className="w-full px-6 lg:block hidden">
         <form action={createTeamAction}>
           <ActionSubmitButton
+            disabled
             aria-label="Create a scientific writing team"
             loadingChildren={<Loader2Icon className="animate-spin" size={12} />}
             className={buttonVariants({

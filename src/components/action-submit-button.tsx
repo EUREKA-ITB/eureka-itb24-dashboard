@@ -24,11 +24,11 @@ export const ActionSubmitButton = ({
 
   return (
     <Button
-      {...props}
       aria-disabled={pending}
       disabled={pending}
       type="submit"
       onClick={handleClick}
+      {...props}
     >
       {pending ? loadingChildren : children}
     </Button>

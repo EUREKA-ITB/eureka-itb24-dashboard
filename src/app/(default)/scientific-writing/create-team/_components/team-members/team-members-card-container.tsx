@@ -1,4 +1,5 @@
 import { asc } from 'drizzle-orm';
+import { notFound } from 'next/navigation';
 import React from 'react';
 
 import { auth } from '-/lib/server/auth/auth';
@@ -20,7 +21,7 @@ export const TeamMembersCardContainer = async () => {
     },
   });
 
-  if (!dataUser?.teamId) return;
+  if (!dataUser?.teamId) return notFound();
 
   const data = await db.query.scientificWritingMembers.findMany({
     orderBy: asc(scientificWritingMembers.identityNumber),
