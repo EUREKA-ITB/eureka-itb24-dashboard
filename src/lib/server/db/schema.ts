@@ -1,4 +1,5 @@
 import {
+  boolean,
   index,
   pgEnum,
   pgTable,
@@ -147,6 +148,11 @@ export const scientificWritingSubmission = pgTable(
     abstractTimestamp: timestamp('abstract_timestamp', {
       withTimezone: true,
     }).defaultNow(),
+    advanceToFullPaper: boolean('advance_to_fullpaper').default(false),
+    fullPaperSubmission: text('fullpaper_submission'),
+    fullpaperTimestamp: timestamp('fullpaper_timestamp', {
+      withTimezone: true,
+    }),
   },
   (table) => {
     return {

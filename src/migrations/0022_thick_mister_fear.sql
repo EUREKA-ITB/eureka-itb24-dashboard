@@ -1,0 +1,2 @@
+ALTER TABLE "scientific_writing_submission" ADD COLUMN "fullpaper_submission" text;--> statement-breakpoint
+ALTER TABLE "scientific_writing_submission" ADD COLUMN "fullpaper_timestamp" timestamp with time zone DEFAULT now();

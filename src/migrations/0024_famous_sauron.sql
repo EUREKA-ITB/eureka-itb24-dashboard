@@ -1,0 +1,1 @@
+ALTER TABLE "scientific_writing_submission" ADD COLUMN "advance_to_fullpaper" boolean DEFAULT false;
