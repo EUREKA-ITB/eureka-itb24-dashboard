@@ -155,6 +155,27 @@
       "when": 1722517325626,
       "tag": "0021_kind_robin_chapel",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1725247951296,
+      "tag": "0022_thick_mister_fear",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1725248104915,
+      "tag": "0023_brave_redwing",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1725248590930,
+      "tag": "0024_famous_sauron",
+      "breakpoints": true
     }
   ]
 }

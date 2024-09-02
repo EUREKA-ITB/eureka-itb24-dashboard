@@ -1,0 +1,1 @@
+ALTER TABLE "scientific_writing_submission" ALTER COLUMN "fullpaper_timestamp" DROP DEFAULT;
