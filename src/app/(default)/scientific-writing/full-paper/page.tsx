@@ -1,10 +1,11 @@
-import dayjs, { extend } from 'dayjs';
+import { extend } from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 
 import { Alert } from '-/components/shadcn-ui/alert';
-import { Badge } from '-/components/shadcn-ui/badge';
 import { auth } from '-/lib/server/auth/auth';
 import { db } from '-/lib/server/db';
+
+import { SubmissionTime } from '../_components/submission-time';
 
 import { FullPaperUpload } from './_components/full-paper-upload';
 
@@ -56,16 +57,7 @@ const FullPaperSubmissionPage = async () => {
             'Please create/join a team first!'
           )}
           <div className="flex items-center gap-4">
-            Status:{' '}
-            <Badge
-              variant={
-                submission.fullPaperSubmission ? 'default' : 'destructive'
-              }
-            >
-              {submission.fullpaperTimestamp
-                ? `Submitted at ${dayjs(submission.fullpaperTimestamp).format('LLL')}`
-                : 'No submission'}
-            </Badge>
+            Status: <SubmissionTime timestamp={submission.fullpaperTimestamp} />
           </div>
         </div>
       )}
