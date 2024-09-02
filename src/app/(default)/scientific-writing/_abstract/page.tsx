@@ -1,9 +1,10 @@
-import dayjs, { extend } from 'dayjs';
+import { extend } from 'dayjs';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 
-import { Badge } from '-/components/shadcn-ui/badge';
 import { auth } from '-/lib/server/auth/auth';
 import { db } from '-/lib/server/db';
+
+import { SubmissionTime } from '../_components/submission-time';
 
 import { AbstractUpload } from './_components/abstract-upload';
 
@@ -47,12 +48,7 @@ const AbstractSubmissionPage = async () => {
           'Please create/join a team first!'
         )}
         <div className="flex items-center gap-4">
-          Status:{' '}
-          <Badge variant={submission ? 'default' : 'destructive'}>
-            {submission
-              ? `Submitted at ${dayjs(submission.abstractTimestamp).format('LLL')}`
-              : 'No submission'}
-          </Badge>
+          Status: <SubmissionTime timestamp={submission?.abstractTimestamp} />
         </div>
       </div>
     </div>
