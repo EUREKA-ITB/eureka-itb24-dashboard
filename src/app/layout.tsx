@@ -18,7 +18,7 @@ const RootLayout = ({
 }>) => {
   return (
     <html suppressHydrationWarning lang="en">
-      <body className={cn('antialiased', fontSans.className)}>
+      <body className={cn('antialiased dark', fontSans.className)}>
         <ReactQueryProvider>
           <ThemeProvider
             disableTransitionOnChange

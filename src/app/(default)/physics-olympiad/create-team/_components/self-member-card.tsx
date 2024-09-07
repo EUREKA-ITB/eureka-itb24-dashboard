@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { upsertParticipants } from '-/lib/repositories/upsert-participants';
 import { auth } from '-/lib/server/auth/auth';
 import { db } from '-/lib/server/db';
@@ -11,7 +9,8 @@ export const SelfMemberCard = async () => {
   if (!session) return;
 
   const data = await db.query.olympiadParticipants.findFirst({
-    where: (members, { eq }) => eq(members.id, session.user.id),
+    where: (members, { eq }) =>
+      eq(members.identityNumber, session.user.identityNumber),
   });
 
   if (!data) return;

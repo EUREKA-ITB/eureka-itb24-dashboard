@@ -1,5 +1,4 @@
 import { Loader2Icon } from 'lucide-react';
-import React from 'react';
 
 import { ActionSubmitButton } from '-/components/action-submit-button';
 import { buttonVariants } from '-/components/shadcn-ui/button';
@@ -15,6 +14,7 @@ export const OlympiadTeamStatusCardEmpty = () => {
           You haven&apos;t created a team
           <form action={createOlympiadParticipant}>
             <ActionSubmitButton
+              disabled
               aria-label="Create an olympiad team"
               className={buttonVariants({
                 variant: 'default',
@@ -35,6 +35,7 @@ export const OlympiadTeamStatusCardEmpty = () => {
       <div className="w-full px-6 lg:block hidden">
         <form action={createOlympiadParticipant}>
           <ActionSubmitButton
+            disabled
             aria-label="Create a scientific writing team"
             loadingChildren={<Loader2Icon className="animate-spin" size={12} />}
             className={buttonVariants({
