@@ -79,6 +79,19 @@ export const OlympiadTeamStatusCard = async ({
               </p>
             </div>
           ) : null}
+          <div className="flex flex-col gap-1">
+            <span className="font-bold">WhatsApp Group</span>
+            <Link
+              aria-label="Create a scientific writing team"
+              className={buttonVariants({
+                variant: 'secondary',
+                class: 'w-full',
+              })}
+              href="https://chat.whatsapp.com/EuSaqNA5AipLio5wuPZiEp"
+            >
+              Join WhatsApp Group
+            </Link>
+          </div>
         </div>
       </CardContent>
 
