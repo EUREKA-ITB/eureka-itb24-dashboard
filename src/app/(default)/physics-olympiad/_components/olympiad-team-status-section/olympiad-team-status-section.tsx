@@ -1,5 +1,6 @@
-import React from 'react';
+import { IoInformationCircle } from 'react-icons/io5';
 
+import { Alert, AlertTitle } from '-/components/shadcn-ui/alert';
 import { auth } from '-/lib/server/auth/auth';
 
 import { OlympiadTeamPaymentStatus } from './olympiad-team-payment-status';
@@ -18,6 +19,13 @@ export const OlympiadTeamStatus = async ({
       <p className="text-2xl font-bold drop-shadow-blue-glow">
         Participant Status
       </p>
+
+      <Alert className="border-yellow-500/30">
+        <IoInformationCircle className="h-4 w-4" />
+        <AlertTitle>Pengumuman</AlertTitle>
+        Pendaftaran cabang Physics Olympiad telah ditutup. Silakan menunggu
+        pemberitahuan selanjutnya.
+      </Alert>
 
       {isPaymentShown ? (
         <OlympiadTeamPaymentStatus
