@@ -10,7 +10,6 @@ import { SubmissionTime } from '../_components/submission-time';
 import { FullPaperUpload } from './_components/full-paper-upload';
 
 extend(localizedFormat);
-// tes
 
 const FullPaperSubmissionPage = async () => {
   const session = await auth();
