@@ -1,10 +1,12 @@
-import React from 'react';
+import { LogOut } from 'lucide-react';
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from '-/components/shadcn-ui/avatar';
+import { Button } from '-/components/shadcn-ui/button';
+import { logOut } from '-/lib/repositories/log-out-action';
 import { auth } from '-/lib/server/auth/auth';
 
 export const PageHeader = async () => {
@@ -29,6 +31,17 @@ export const PageHeader = async () => {
           </p>
           <div className="flex items-center gap-2">
             <p className="text-sm inline-flex">{session?.user.institution}</p>
+          </div>
+          <div className="block md:hidden mt-2">
+            <form action={logOut}>
+              <Button
+                className="flex items-center gap-2"
+                size="sm"
+                type="submit"
+              >
+                <LogOut size="1rem" /> Logout
+              </Button>
+            </form>
           </div>
         </div>
       </div>
