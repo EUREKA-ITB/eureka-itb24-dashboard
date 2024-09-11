@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import React from 'react';
 
 import { Badge } from '-/components/shadcn-ui/badge';
 import { buttonVariants } from '-/components/shadcn-ui/button';
@@ -83,11 +82,11 @@ export const OlympiadTeamStatusCard = async ({
             <span className="font-bold">WhatsApp Group</span>
             <Link
               aria-label="Create a scientific writing team"
+              href="https://chat.whatsapp.com/EuSaqNA5AipLio5wuPZiEp"
               className={buttonVariants({
                 variant: 'secondary',
                 class: 'w-full',
               })}
-              href="https://chat.whatsapp.com/EuSaqNA5AipLio5wuPZiEp"
             >
               Join WhatsApp Group
             </Link>
