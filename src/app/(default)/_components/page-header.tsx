@@ -38,6 +38,7 @@ export const PageHeader = async () => {
                 className="flex items-center gap-2"
                 size="sm"
                 type="submit"
+                variant="destructive"
               >
                 <LogOut size="1rem" /> Logout
               </Button>
