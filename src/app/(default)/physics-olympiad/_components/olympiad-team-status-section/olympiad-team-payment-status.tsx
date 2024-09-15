@@ -28,10 +28,14 @@ export const OlympiadTeamPaymentStatus = async ({
 
   if (!payment) return <OlympiadTeamStatusCardEmpty />;
 
+  const hidePaymentButton = payment.paymentStatus === 'empty';
+
   return (
     <Card className="flex flex-col gap-4 py-4">
       <CardContent className="py-0 my-0 px-6 mx-0 flex flex-col gap-5">
-        <OlympiadTeamPaymentContainer existingProof={payment.paymentProof} />
+        {!hidePaymentButton && (
+          <OlympiadTeamPaymentContainer existingProof={payment.paymentProof} />
+        )}
         <div className="flex flex-col gap-2 w-full">
           <div className="flex flex-col items-start gap-1 w-full flex-wrap">
             <span className="font-bold">Bank BCA</span> 7772963087 (Tessa
