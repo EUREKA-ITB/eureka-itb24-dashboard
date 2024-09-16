@@ -30,6 +30,7 @@ export const users = pgTable(
     teamId: uuid('team_id').references(() => scientificWritingTeams.id, {
       onDelete: 'set null',
     }),
+    sibitiPassword: text('sibiti_password')
   },
   (table) => {
     return {
