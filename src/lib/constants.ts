@@ -1,4 +1,4 @@
-export const sibitiPassowrds = {
+export const sibitiPasswords: Record<string, string> = {
   'a8d37b24-9044-4f75-aab6-c0bbea02331e': 'XjwnZ6',
   '7a624625-88af-44ae-8845-c118de159680': 'tqbyUe',
   '5c49456c-d9b3-4576-8141-84abedcc9f78': '70fk8i',
