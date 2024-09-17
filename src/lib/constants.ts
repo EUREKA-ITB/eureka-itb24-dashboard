@@ -391,4 +391,5 @@ export const sibitiPasswords: Record<string, string> = {
   '19bcc07c-1420-4b9e-88f2-284eafb29220': 'mSWYQN',
   'b5941c7e-0c11-4b5b-a5a9-c200fda40dd9': 'RWPYiz',
   '7eee31dd-f4f3-4a3e-9ffa-79e9e96efdcf': 'YSnMyN',
+  'a1e8607b-18b8-4a4f-a158-ac1eef3cc313': '890890',
 };
