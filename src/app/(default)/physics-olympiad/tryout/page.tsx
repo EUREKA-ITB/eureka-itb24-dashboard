@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { IoInformationCircle } from 'react-icons/io5';
 
 import {
@@ -17,7 +16,22 @@ const PhysicsOlympiadTryoutPage = async () => {
     ? sibitiPasswords[session.user.id]
     : undefined;
 
-  if (!password) return notFound();
+  if (!password)
+    return (
+      <div className="md:min-h-dvh px-16 grid grid-rows-[auto_1fr] gap-x-16 gap-y-2 w-full max-w-[80ch]">
+        <div className="flex flex-col pt-6 gap-3">
+          <h1 className="text-2xl font-bold">Tryout Olimpiade</h1>
+          <p className="leading-loose">
+            Maaf, kamu tidak dapat mengakses atau mengikuti tryout. Harap{' '}
+            <em>log out</em> dan <em>login</em> ulang apabila kamu merasa ini
+            merupakan kesalahan, atau kontak kami.
+          </p>
+        </div>
+        <Button asChild>
+          <Link href="/physics-olympiad">Kembali ke halaman olimpiade</Link>
+        </Button>
+      </div>
+    );
 
   return (
     <div className="md:min-h-dvh px-16 grid grid-rows-[auto_1fr] gap-x-16 gap-y-2 w-full max-w-[80ch]">
