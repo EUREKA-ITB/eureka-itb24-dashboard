@@ -11,9 +11,16 @@ export const uploadFullPaperAction = async (
   data: FormData,
   teamId: string | null,
 ) => {
-  if (!teamId) return;
+  if (!teamId) {
+    throw new Error('Team ID not found');
+  }
 
   const { url: uploadedUrl } = await uploadFile(data);
+
+  if (!uploadedUrl) {
+    throw new Error('Failed to upload your file');
+  }
+
   const submission = await db
     .insert(scientificWritingSubmission)
     .values({
