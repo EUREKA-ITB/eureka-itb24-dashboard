@@ -34,7 +34,7 @@ const assignments = [
   {
     title: 'Full Paper Submission',
     description: 'Deadline: 19/09/2024',
-    onClick: undefined,
-    href: '/scientific-writing/full-paper',
+    onClick: () => toast.error('Submisi full paper telah ditutup!'),
+    href: undefined,
   },
 ];
