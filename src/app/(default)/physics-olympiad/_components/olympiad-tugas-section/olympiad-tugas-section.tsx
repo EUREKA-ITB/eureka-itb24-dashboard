@@ -1,7 +1,5 @@
 'use client';
 
-import { toast } from 'sonner';
-
 import { OlympiadTugasCard } from './olympiad-tugas-card';
 
 export const OlympiadTugasSection = () => {
