@@ -1,7 +1,5 @@
 'use client';
 
-import { toast } from 'sonner';
-
 import { OlympiadTugasCard } from './olympiad-tugas-card';
 
 export const OlympiadTugasSection = () => {
@@ -34,7 +32,7 @@ const assignments = [
   {
     title: 'Babak Penyisihan Olimpiade',
     description: '21 September 2024, 09.00 WIB - 11.00 WIB',
-    onClick: () => toast.error('Babak penyisihan belum dimulai!'),
-    href: undefined,
+    onClick: undefined,
+    href: '/physics-olympiad/elimination',
   },
 ];
