@@ -1,9 +1,10 @@
-import { type NextRequest, NextResponse } from 'next/server';
 import { eq } from 'drizzle-orm';
+import { type NextRequest, NextResponse } from 'next/server';
+
+import { envServer } from '-/lib/env/server';
 import { db } from '-/lib/server/db';
 import { passwords, users } from '-/lib/server/db/schema';
 import { comparePassword } from '-/lib/utils/compare-password';
-import { envServer } from '-/lib/env/server';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);

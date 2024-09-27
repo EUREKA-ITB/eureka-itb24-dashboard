@@ -1,3 +1,39 @@
+import dayjs, { extend } from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+
+extend(timezone);
+extend(utc);
+
+export const finalTime = {
+  startTime: dayjs
+    .tz('2024-09-28 07:00:00', 'Asia/Jakarta')
+    .utc()
+    .toISOString(),
+  endTime: dayjs.tz('2024-09-28 12:00:00', 'Asia/Jakarta').utc().toISOString(),
+};
+
+export const olympiadFinalPT = [
+  '6cb9bba0-75e0-4db7-823a-86ca6c030963',
+  '5c49456c-d9b3-4576-8141-84abedcc9f78',
+  '9ddfe864-7c1b-4eb6-88a7-726c90944d13',
+  '0d51fae7-9047-42e1-8150-256a54c7f56f',
+  'cfe9d033-b66c-411b-b901-a83902ab71c1',
+  '140d5ad3-6c4e-4ea7-a29a-9798ea719d3c',
+];
+export const olympiadFinalSMA = [
+  'd26981bc-5bb4-4242-823d-dd860c215cdf',
+  '0eca7ddd-fa43-482e-b62d-1d66ae978bd7',
+  '833bbcb8-1426-4ab9-870d-d8f3a2ea3858',
+  '6b78841f-a340-4628-ad22-a581078727cd',
+  '17dbf36a-afbc-467f-847a-25f9622bf287',
+  'aabc8e82-0afc-4ffa-a83d-5882b70442cd',
+  '1bfbfb46-3b49-4453-a444-a1294898d529',
+  '467df2e4-65bd-4d4f-9f6c-76c66179b584',
+  'be710986-05f3-43cc-8f05-87c367196df2',
+  '8f960070-8104-4af6-a57f-f16631bd4fc5',
+  'a1e8607b-18b8-4a4f-a158-ac1eef3cc313',
+];
 export const sibitiPasswords: Record<string, string> = {
   'a8d37b24-9044-4f75-aab6-c0bbea02331e': 'XjwnZ6',
   '7a624625-88af-44ae-8845-c118de159680': 'tqbyUe',

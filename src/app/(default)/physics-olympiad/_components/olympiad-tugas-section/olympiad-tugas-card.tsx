@@ -1,6 +1,9 @@
 'use client';
 
+import dayjs, { extend } from 'dayjs';
+import utc from 'dayjs/plugin/utc';
 import Link from 'next/link';
+import { toast } from 'sonner';
 
 import {
   Card,
@@ -9,20 +12,47 @@ import {
   CardTitle,
 } from '-/components/shadcn-ui/card';
 
+extend(utc);
+
 interface CardProps {
   title: string;
   description: string;
-  onClick?: () => void;
-  href?: string;
+  href: string;
+  startTime: string;
+  endTime: string;
+  isAllowed: boolean;
 }
 
 export const OlympiadTugasCard = ({
   title,
   description,
-  onClick,
   href,
+  startTime,
+  endTime,
+  isAllowed,
 }: CardProps) => {
-  if (href) {
+  const localStartTime = dayjs(startTime).local();
+  const localEndTime = dayjs(endTime).local();
+
+  const isBeforeStartTime = dayjs().isBefore(localStartTime);
+  const isAfterStartTime = dayjs().isAfter(localEndTime);
+
+  const disabled = isBeforeStartTime || isAfterStartTime;
+
+  if (!isAllowed)
+    return (
+      <Card
+        className="w-full hover:border-yellow-500/30 hover:cursor-pointer"
+        onClick={() => toast.error('Kamu tidak memiliki akses ke laman ini!')}
+      >
+        <CardHeader>
+          <CardTitle className="text-xl">{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </CardHeader>
+      </Card>
+    );
+
+  if (!disabled) {
     return (
       <Link href={href}>
         <Card className="w-full hover:border-yellow-500/30 hover:cursor-pointer">
@@ -35,10 +65,14 @@ export const OlympiadTugasCard = ({
     );
   }
 
+  const toastMessage = isBeforeStartTime
+    ? `${title} belum dimulai!`
+    : `${title} telah ditutup!`;
+
   return (
     <Card
       className="w-full hover:border-yellow-500/30 hover:cursor-pointer"
-      onClick={onClick}
+      onClick={() => toast.error(toastMessage)}
     >
       <CardHeader>
         <CardTitle className="text-xl">{title}</CardTitle>
