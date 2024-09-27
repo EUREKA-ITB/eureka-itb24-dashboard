@@ -74,7 +74,7 @@ const assignments = [
   },
   {
     title: 'Babak Final Olimpiade SMA',
-    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').local().format('HH:mm WIB')}`,
+    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').format('HH:mm WIB')}`,
     href: '/physics-olympiad/final',
     startTime: finalTime.startTime,
     endTime: finalTime.endTime,
@@ -82,7 +82,7 @@ const assignments = [
   },
   {
     title: 'Babak Final Olimpiade PT',
-    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').local().format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').local().format('HH:mm WIB')}`,
+    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').format('HH:mm WIB')}`,
     href: '/physics-olympiad/final',
     startTime: finalTime.startTime,
     endTime: finalTime.endTime,
