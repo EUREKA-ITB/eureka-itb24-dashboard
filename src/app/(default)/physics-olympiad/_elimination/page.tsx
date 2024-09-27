@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { IoInformationCircle } from 'react-icons/io5';
 import { BiLogoZoom } from 'react-icons/bi';
+import { IoInformationCircle } from 'react-icons/io5';
 
 import {
   Alert,
@@ -70,8 +70,8 @@ const PhysicsOlympiadEliminationPage = async () => {
                 className="max-w-36 bg-[#0B5CFF] text-white hover:bg-[#FAFAFA] hover:text-black"
               >
                 <Link
-                  href="https://us06web.zoom.us/j/85785683076?pwd=JuWzkonqUOA7ECQvBjWtvffPN47o7L.1"
                   className="gap-2 flex"
+                  href="https://us06web.zoom.us/j/85785683076?pwd=JuWzkonqUOA7ECQvBjWtvffPN47o7L.1"
                 >
                   <BiLogoZoom />
                   Join Zoom

@@ -30,7 +30,7 @@ export const users = pgTable(
     teamId: uuid('team_id').references(() => scientificWritingTeams.id, {
       onDelete: 'set null',
     }),
-    sibitiPassword: text('sibiti_password')
+    sibitiPassword: text('sibiti_password'),
   },
   (table) => {
     return {
@@ -82,6 +82,24 @@ export const olympiadParticipants = pgTable(
       paymentStatusIdx: index('olympiad_payment_status_idx').on(
         table.paymentStatus,
       ),
+    };
+  },
+);
+
+export const olympiadSubmission = pgTable(
+  'olympiad_submission',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    finalSubmission: text('final_submission'),
+    finalSubmissionTimestamp: timestamp('final_submission_timestamp', {
+      withTimezone: true,
+    }),
+  },
+  (table) => {
+    return {
+      idIdx: index('id_idx').on(table.id),
     };
   },
 );
