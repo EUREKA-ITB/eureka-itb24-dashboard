@@ -16,7 +16,6 @@ extend(utc);
 
 interface CardProps {
   title: string;
-  description: string;
   href: string;
   startTime: string;
   endTime: string;
@@ -25,7 +24,6 @@ interface CardProps {
 
 export const OlympiadTugasCard = ({
   title,
-  description,
   href,
   startTime,
   endTime,
@@ -47,7 +45,7 @@ export const OlympiadTugasCard = ({
       >
         <CardHeader>
           <CardTitle className="text-xl">{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
+          <CardDescription>{`${localStartTime.format('DD MMMM YYYY[,] HH:mm [WIB]')} ${localEndTime.format('HH:mm [WIB]')}`}</CardDescription>
         </CardHeader>
       </Card>
     );
@@ -58,7 +56,7 @@ export const OlympiadTugasCard = ({
         <Card className="w-full hover:border-yellow-500/30 hover:cursor-pointer">
           <CardHeader>
             <CardTitle className="text-xl">{title}</CardTitle>
-            <CardDescription>{description}</CardDescription>
+            <CardDescription>{`${localStartTime.format('DD MMMM YYYY[,] HH:mm [WIB]')} ${localEndTime.format('HH:mm [WIB]')}`}</CardDescription>
           </CardHeader>
         </Card>
       </Link>
@@ -76,7 +74,7 @@ export const OlympiadTugasCard = ({
     >
       <CardHeader>
         <CardTitle className="text-xl">{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+        <CardDescription>{`${localStartTime.format('DD MMMM YYYY[,] HH:mm [WIB]')} ${localEndTime.format('HH:mm [WIB]')}`}</CardDescription>
       </CardHeader>
     </Card>
   );
