@@ -29,7 +29,6 @@ export const OlympiadTugasSection = async () => {
           return (
             <OlympiadTugasCard
               key={assignment.title}
-              description={assignment.description}
               endTime={assignment.endTime}
               href={assignment.href}
               isAllowed={isAllowed}
@@ -46,7 +45,6 @@ export const OlympiadTugasSection = async () => {
 const assignments = [
   {
     title: 'Tryout Olimpiade',
-    description: '17 September 2024, 19.00 WIB - 21 September 2024, 00.00 WIB',
     href: '/physics-olympiad/tryout',
     startTime: dayjs
       .tz('2024-09-17 19:00:00', 'Asia/Jakarta')
@@ -60,7 +58,6 @@ const assignments = [
   },
   {
     title: 'Babak Penyisihan Olimpiade',
-    description: '21 September 2024, 09.00 WIB - 11.00 WIB',
     href: '/physics-olympiad/elimination',
     startTime: dayjs
       .tz('2024-09-21 09:00:00', 'Asia/Jakarta')
@@ -74,7 +71,6 @@ const assignments = [
   },
   {
     title: 'Babak Final Olimpiade SMA',
-    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').format('HH:mm WIB')}`,
     href: '/physics-olympiad/final',
     startTime: finalTime.startTime,
     endTime: finalTime.endTime,
@@ -82,7 +78,6 @@ const assignments = [
   },
   {
     title: 'Babak Final Olimpiade PT',
-    description: `${dayjs.tz(finalTime.startTime, 'Asia/Jakarta').format('DD MMMM YYYY[,] HH:mm WIB')} - ${dayjs.tz(finalTime.endTime, 'Asia/Jakarta').format('HH:mm WIB')}`,
     href: '/physics-olympiad/final',
     startTime: finalTime.startTime,
     endTime: finalTime.endTime,
