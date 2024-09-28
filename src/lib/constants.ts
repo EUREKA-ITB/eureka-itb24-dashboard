@@ -10,7 +10,7 @@ export const finalTime = {
     .tz('2024-09-28 07:00:00', 'Asia/Jakarta')
     .utc()
     .toISOString(),
-  endTime: dayjs.tz('2024-09-28 12:00:00', 'Asia/Jakarta').utc().toISOString(),
+  endTime: dayjs.tz('2024-09-28 12:05:00', 'Asia/Jakarta').utc().toISOString(),
 };
 
 export const olympiadFinalPT = [
@@ -33,6 +33,7 @@ export const olympiadFinalSMA = [
   'be710986-05f3-43cc-8f05-87c367196df2',
   '8f960070-8104-4af6-a57f-f16631bd4fc5',
   'a1e8607b-18b8-4a4f-a158-ac1eef3cc313',
+  '10f80733-3314-48dd-8c6a-5fad6bdb2bf4',
 ];
 export const sibitiPasswords: Record<string, string> = {
   'a8d37b24-9044-4f75-aab6-c0bbea02331e': 'XjwnZ6',
